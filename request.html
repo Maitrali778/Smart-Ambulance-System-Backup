@@ -189,7 +189,7 @@ button:hover{
 
 <h2>Request Ambulance</h2>
 
-<form action="{{ url_for('success') }}">
+<form action="{{ url_for('request_ambulance') }}" method="POST">
 
 <label>Selected City</label>
 <input type="text" id="selectedCity" readonly>

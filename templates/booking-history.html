@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking History</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+.back-btn{
+    display: block;
+    width: 150px;
+    margin: -60px auto 0;
+    padding: 12px;
+    background: #002b5b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="history-page">
+
+<h1>Booking History</h1>
+
+<table>
+
+<tr>
+<th>Patient</th>
+<th>Location</th>
+<th>Ambulance</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+{% for booking in bookings %}
+<tr>
+    <td>{{ booking["patient_name"] }}</td>
+    <td>{{ booking["pickup_location"] }}</td>
+    <td>{{ booking["emergency_type"] }}</td>
+    <td><span class="status">{{ booking["status"] }}</span></td>
+    <td>{{ booking["booking_time"] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<a href="{{ url_for('patient_dashboard') }}">
+    <button class="back-btn">Back</button>
+</a>
+
+</body>
+</html>

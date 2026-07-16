@@ -1,0 +1,240 @@
+from flask import Flask, render_template, request, redirect, session
+import mysql.connector
+import random
+import boto3
+from datetime import datetime, timedelta
+
+app = Flask(__name__)
+
+app.secret_key = "smartambulance_secret"
+
+db = mysql.connector.connect(
+    host="smartambulance-db.cpk0uw206xyh.ap-south-1.rds.amazonaws.com",
+    user="admin",
+    password="smartambulance",
+    database="smart_ambulance"
+)
+
+cursor = db.cursor()
+
+sns = boto3.client("sns", region_name="ap-south-1")
+
+TOPIC_ARN = "arn:aws:sns:ap-south-1:556183271661:smartambulance-alerts"
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route("/request", methods=["GET", "POST"])
+def request_ambulance():
+    if request.method == "POST":
+
+        patient_name = request.form["patient_name"]
+        mobile = request.form["mobile"]
+        pickup_location = request.form["pickup_location"]
+        emergency_type = request.form["emergency_type"]
+
+        sql = """
+        INSERT INTO bookings
+        (patient_name, mobile, pickup_location, emergency_type)
+        VALUES (%s, %s, %s, %s)
+        """
+
+        values = (
+            patient_name,
+            mobile,
+            pickup_location,
+            emergency_type
+        )
+
+        cursor.execute(sql, values)
+        db.commit()
+
+        message = f"""
+🚑 Smart Ambulance Alert
+
+New Ambulance Request Received
+
+Patient Name: {patient_name}
+Mobile: {mobile}
+Location: {pickup_location}
+Emergency: {emergency_type}
+
+Please take immediate action.
+"""
+
+        sns.publish(
+            TopicArn=TOPIC_ARN,
+            Subject="New Ambulance Request",
+            Message=message
+        )
+
+        return redirect("/success")
+
+    return render_template("request.html")
+
+
+@app.route("/success")
+def success():
+    return render_template("success.html")
+
+
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
+@app.route("/send-otp", methods=["POST"])
+def send_otp():
+
+    mobile = request.form["mobile"]
+
+    otp = str(random.randint(1000, 9999))
+
+    session["otp"] = otp
+    session["mobile"] = mobile
+
+    return f"""
+    <script>
+        alert("Your Demo OTP is: {otp}");
+        window.location.href="/login";
+    </script>
+    """
+
+@app.route("/verify-otp", methods=["POST"])
+def verify_otp():
+
+    mobile = request.form["mobile"]
+    otp = request.form["otp"]
+
+
+    cursor.execute(
+        """
+        SELECT otp, otp_expiry
+        FROM bookings
+        WHERE mobile=%s
+        """,
+        (mobile,)
+    )
+
+    result = cursor.fetchone()
+
+
+    if result:
+
+        saved_otp = result[0]
+        expiry = result[1]
+
+
+        if saved_otp == otp and datetime.now() < expiry:
+
+            session["mobile"] = mobile
+
+            return redirect("/patient-dashboard")
+
+
+    return "Invalid OTP"
+
+@app.route("/patient-dashboard")
+def patient_dashboard():
+
+    mobile = session.get("mobile")
+
+    cursor.execute("""
+        SELECT patient_name,
+               pickup_location,
+               emergency_type,
+               status,
+               booking_time
+        FROM bookings
+        WHERE mobile=%s
+        ORDER BY booking_time DESC
+        LIMIT 1
+    """, (mobile,))
+
+    booking = cursor.fetchone()
+
+    return render_template(
+        "patient-dashboard.html",
+        booking=booking
+    )
+
+
+@app.route("/booking-history")
+def booking_history():
+
+    cursor.execute("""
+        SELECT patient_name,
+               pickup_location,
+               emergency_type,
+               status,
+               booking_time
+        FROM bookings
+        ORDER BY booking_time DESC
+    """)
+
+    bookings = cursor.fetchall()
+
+    return render_template(
+        "booking-history.html",
+        bookings=bookings
+    )
+
+
+@app.route("/admin")
+def admin():
+    return render_template("admin.html")
+
+
+@app.route("/admin-dashboard")
+def admin_dashboard():
+    cursor.execute("""
+        SELECT id, patient_name, mobile, pickup_location,
+               emergency_type, status, booking_time
+        FROM bookings
+        ORDER BY booking_time DESC
+    """)
+
+    bookings = cursor.fetchall()
+
+    return render_template(
+        "admin-dashboard.html",
+        bookings=bookings
+    )
+
+@app.route("/assign/<int:booking_id>")
+def assign_booking(booking_id):
+
+    cursor.execute(
+        "UPDATE bookings SET status='On The Way' WHERE id=%s",
+        (booking_id,)
+    )
+    db.commit()
+
+    return redirect("/admin-dashboard")
+@app.route("/complete/<int:booking_id>")
+def complete_booking(booking_id):
+
+    cursor.execute(
+        "UPDATE bookings SET status='Completed' WHERE id=%s",
+        (booking_id,)
+    )
+    db.commit()
+
+    return redirect("/admin-dashboard")
+
+@app.route("/cancel-booking/<int:booking_id>")
+def cancel_booking(booking_id):
+
+    cursor.execute("""
+        UPDATE bookings
+        SET status='Cancelled'
+        WHERE id=%s
+    """, (booking_id,))
+
+    db.commit()
+
+    return redirect("/booking-history")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)

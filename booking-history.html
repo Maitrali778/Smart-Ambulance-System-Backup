@@ -1,24 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Booking History</title>
 
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<style>.back-btn{
-    display: block;
-    width: 150px;
-    margin: -60px auto 0;   /* Sirf is page par button upar aa jayega */
-    padding: 12px;
-    background: #002b5b;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}</style>
 </head>
 
 <body>
@@ -32,41 +19,44 @@
 <tr>
 <th>Patient</th>
 <th>Location</th>
-<th>Ambulance</th>
+<th>Emergency</th>
 <th>Status</th>
 <th>Date</th>
 </tr>
 
 <tr>
 <td>Rahul Sharma</td>
-<td>Andheri</td>
-<td>ICU Ambulance</td>
-<td><span class="status completed">Completed</span></td>
-<td>02 July</td>
+<td>Thane</td>
+<td>Accident</td>
+<td><span class="status">Completed</span></td>
+<td>12-Jul-2026</td>
 </tr>
 
 <tr>
 <td>Priya Patil</td>
-<td>Dadar</td>
-<td>Basic Ambulance</td>
-<td><span class="status completed">Completed</span></td>
-<td>01 July</td>
+<td>Kalyan</td>
+<td>Heart Attack</td>
+<td><span class="status">On The Way</span></td>
+<td>11-Jul-2026</td>
 </tr>
 
 <tr>
-<td>Aman Khan</td>
-<td>Bandra</td>
-<td>Oxygen Ambulance</td>
-<td><span class="status completed">Completed</span></td>
-<td>30 June</td>
+<td>Amit Verma</td>
+<td>Bhiwandi</td>
+<td>General Emergency</td>
+<td><span class="status">Cancelled</span></td>
+<td>10-Jul-2026</td>
 </tr>
 
 </table>
 
-</div>
+<br>
+
 <a href="{{ url_for('patient_dashboard') }}">
-    <button class="back-btn">Back</button>
+<button class="back-btn">Back</button>
 </a>
+
+</div>
 
 </body>
 </html>

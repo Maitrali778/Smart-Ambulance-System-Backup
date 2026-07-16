@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Ambulance System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="AMS Logo">
+
+    <div>
+        <h2>AMS</h2>
+        <p>Ambulance Management System</p>
+    </div>
+</div>
+
+    <nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+<li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>    </ul>
+
+</nav>
+
+   <a href="tel:18001234567">
+<button class="helpline">
+Emergency Helpline<br>
+1800-123-4567
+</button>
+</a>
+    
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <h1>
+            Fast & Reliable
+            <span>Ambulance Service</span>
+            24/7 For You
+        </h1>
+
+        <p>
+            We are always ready to provide quick and professional
+            medical assistance whenever you need it.
+        </p>
+
+        <a href="{{ url_for('request_ambulance') }}">
+    <button class="red-btn">Book Ambulance</button>
+</a>
+        
+    </div>
+
+    
+
+    <div class="hero-image">
+        
+<img src="{{ url_for('static', filename='ambulance.png') }}" alt="Ambulance">
+    </div>
+
+    
+</section>
+
+<section class="features">
+
+    <div class="feature">
+    <img src="{{ url_for('static', filename='fast-response.png') }}" alt="">
+    <h3>Fast Response</h3>
+    <p>We reach you as fast as possible</p>
+</div>
+
+<div class="feature">
+    <img src="{{ url_for('static', filename='live-tracking.png') }}" alt="">
+    <h3>Live Tracking</h3>
+    <p>Track your ambulance in real time</p>
+</div>
+
+<div class="feature">
+    <img src="{{ url_for('static', filename='hospital-network.png') }}" alt="">
+    <h3>Hospital Network</h3>
+    <p>Connected with top hospitals</p>
+</div>
+
+<div class="feature">
+    <img src="{{ url_for('static', filename='secure-safe.png') }}" alt="">
+    <h3>Secure & Safe</h3>
+    <p>Your safety is our priority</p>
+</div>
+
+</section>
+<section id="about" class="about">
+
+    <h2>ABOUT US</h2>
+
+    <div class="about-box">
+
+        <img src="{{ url_for('static', filename='about.jpg') }}" alt="About Us">
+
+        <p>
+            Smart Ambulance System is an AWS cloud-based
+            solution designed to provide fast, reliable and efficient
+            emergency ambulance services.
+
+            Our goal is to reduce emergency response time by connecting
+            patients, ambulances and hospitals through a smart digital platform.
+
+            The system helps users quickly request an ambulance, allows
+            hospitals to receive patient information in advance, and improves
+            overall emergency management.
+
+            Using AWS Cloud Services, the platform is scalable, secure and
+            capable of supporting future features like live tracking,
+            automated alerts and real-time monitoring.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section id="services" class="services">
+
+    <h2>OUR SERVICES</h2>
+
+    <div class="service-boxes">
+
+       <div class="service-card">
+    <img src="{{ url_for('static', filename='emergency-ambulance.png') }}" alt="">
+    <h3>Emergency Ambulance</h3>
+    <p>24/7 emergency ambulance service.</p>
+</div>
+
+<div class="service-card">
+    <img src="{{ url_for('static', filename='hospital-transfer.png') }}" alt="">
+    <h3>Hospital Transfer</h3>
+    <p>Safe transfer between hospitals.</p>
+</div>
+
+<div class="service-card">
+    <img src="{{ url_for('static', filename='tracking.png') }}" alt="">
+    <h3>Live Tracking</h3>
+    <p>Track ambulance in real time.</p>
+</div>
+
+</section>
+<section id="how" class="how">
+
+<h2>HOW IT WORKS</h2>
+
+<div class="steps">
+
+<div class="step">
+    <img src="{{ url_for('static', filename='request.png') }}" width="60">
+    <h3>Request</h3>
+    <p>Fill the request form</p>
+</div>
+
+<div class="arrow">⟶</div>
+
+<div class="step">
+    <img src="{{ url_for('static', filename='confirm.png') }}" width="60">
+    <h3>Confirm</h3>
+    <p>Our team confirms request</p>
+</div>
+
+<div class="arrow">⟶</div>
+
+<div class="step">
+    <img src="{{ url_for('static', filename='dispatch.png') }}" width="60">
+    <h3>Dispatch</h3>
+    <p>Ambulance dispatched</p>
+</div>
+
+<div class="arrow">⟶</div>
+
+<div class="step">
+    <img src="{{ url_for('static', filename='care.png') }}" width="60">
+    <h3>Care</h3>
+    <p>Reach hospital safely</p>
+</div>
+
+</section>
+
+<section class="tracking">
+
+<h2>Live Ambulance Tracking</h2>
+
+<div class="tracking-box">
+
+<img src="{{ url_for('static', filename='tracking.png') }}" width="90">
+
+<h3>🚑 Track Your Ambulance</h3>
+
+<p>
+Track your booked ambulance in real-time after logging into your account.
+</p>
+
+<div class="progress-container">
+<div class="progress-bar"></div>
+</div>
+
+<div class="tracking-status">
+
+<span class="done">Requested ✔</span>
+
+<span class="done">Assigned ✔</span>
+
+<span class="pending">Track Live</span>
+
+<span class="pending">Reached</span>
+
+</div>
+
+<br>
+
+<a href="{{ url_for('login') }}">
+<button class="red-btn">
+Login to Track Ambulance
+</button>
+</a>
+
+</div>
+
+</section>
+
+
+<footer id="contact">
+
+   <section id="contact" class="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+
+        <p>📞 Emergency Helpline: 1800-123-4567</p>
+
+        <p>📧 Email: support@smartambulance.com</p>
+
+        <p>📍 Mumbai, Maharashtra, India</p>
+
+    </div>
+
+</section>
+</footer>
+
+</body>
+</html>

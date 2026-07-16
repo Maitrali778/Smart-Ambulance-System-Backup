@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+
+<div class="admin-dashboard">
+
+<h1>Dashboard</h1>
+
+<!-- CARDS -->
+<div class="admin-cards">
+
+<div class="admin-card">
+<h3>Total Bookings</h3>
+<h2 id="totalBookings">18</h2>
+</div>
+
+<div class="admin-card">
+<h3>Available Ambulances</h3>
+<h2>5</h2>
+</div>
+
+<div class="admin-card">
+<h3>Drivers</h3>
+<h2>8</h2>
+</div>
+
+<div class="admin-card">
+<h3>Hospitals</h3>
+<h2>6</h2>
+</div>
+
+</div>
+
+<!-- TABLE -->
+<h2 class="table-title">Recent Ambulance Requests</h2>
+
+<table>
+
+<tr>
+<th>Patient</th>
+<th>Location</th>
+<th>Ambulance</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for booking in bookings %}
+<tr>
+    <td>{{ booking[1] }}</td>
+    <td>{{ booking[3] }}</td>
+    <td>Not Assigned</td>
+    <td>
+        <span class="status pending">{{ booking[5] }}</span>
+    </td>
+    <td>
+        <a href="/assign/{{ booking[0] }}">
+    <button class="assign-btn">Status</button>
+</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+<a href="{{ url_for('home') }}">
+    <button class="back-btn">Back to Home</button>
+</a>
+
+</body>
+</html>
